@@ -10,12 +10,20 @@ My professional background in HVAC has helped me develop technical troubleshooti
 
 This portfolio documents my hands-on IT training, technical projects, troubleshooting experience, and professional development.
 
+## Project Overview
+
+This home lab simulates a small business IT environment using Windows Server, Active Directory, and domain-joined Windows 11 workstations.
+
+The project focuses on practical IT support, system administration, network troubleshooting, identity and access management, and security configuration.
+
 ## Project Objectives
 
 - Develop practical IT help desk skills.
 - Learn Windows Server and Active Directory administration.
 - Practice network configuration and troubleshooting.
 - Manage domain users, computers, and security groups.
+- Implement group-based access controls.
+- Configure centralized security policies.
 - Simulate real-world IT support incidents.
 - Develop professional technical documentation skills.
 - Build a foundation for a career in cybersecurity.
@@ -25,166 +33,148 @@ This portfolio documents my hands-on IT training, technical projects, troublesho
 | Technology | Purpose |
 |---|---|
 | Oracle VirtualBox | Virtualization |
-| Windows Server 2025 | Domain Controller |
-| Active Directory | Identity and Access Management |
-| DNS | Name Resolution |
-| Windows 11 Pro | Client Workstations |
-| Command Prompt | Troubleshooting and Verification |
-| Task Manager | System Performance Monitoring |
-| ServiceNow | Planned IT Service Management Training |
+| Windows Server 2025 | Domain controller and server administration |
+| Windows 11 Pro | Client workstations |
+| Active Directory Domain Services | Identity and access management |
+| DNS | Domain name resolution |
+| Group Policy | Centralized configuration and security |
+| SMB and NTFS | File sharing and access control |
+| Windows Defender Firewall | Network security |
+| PowerShell | System administration and diagnostics |
+| Command Prompt | Network and authentication troubleshooting |
+| ServiceNow | Planned help desk ticketing practice |
 
-## Network Architecture
+## Network Configuration
 
-    Windows Server 2025
-    Active Directory / DNS
-    192.168.1.10
-            |
-        ADNETWORK
-        /       \
-      GOJO     NARUTO
-    Windows 11  Windows 11
-    192.168.1.11
+| Device | Operating System | IP Address |
+|---|---|---|
+| SERVER2025-PC | Windows Server 2025 | 192.168.1.10 |
+| GOJO | Windows 11 Pro | 192.168.1.11 |
+| NARUTO | Windows 11 Pro | 192.168.1.12 |
 
-All virtual machines are connected to an isolated VirtualBox internal network.
+- Domain: mydomain.com
+- Network: 192.168.1.0/24
+- Virtual network: ADNETWORK
+- Network type: Isolated VirtualBox internal network
 
-## Virtual Machine Configuration
+## Network Topology
 
-| Device | Operating System | RAM | vCPUs |
+```text
+           SERVER2025-PC
+           Windows Server 2025
+           Active Directory / DNS
+           192.168.1.10
+                  |
+        ADNETWORK Internal Network
+                  |
+         +--------+--------+
+         |                 |
+        GOJO             NARUTO
+    Windows 11 Pro    Windows 11 Pro
+    192.168.1.11      192.168.1.12
+```
+
+## Completed Projects
+
+| Lab | Project | Status |
+|---|---|---|
+| 01 | [VirtualBox and Network Configuration](01-Lab-Environment/) | Completed |
+| 02 | [Active Directory and DNS](02-Active-Directory-and-DNS/) | Completed |
+| 03 | [Windows Domain Joining](03-Windows-Domain-Joining/) | Completed |
+| 04 | [Employee Accounts and Security Groups](04-Employee-Accounts-and-Security-Groups/) | Completed |
+| 05 | [Domain Authentication Troubleshooting](05-Domain-Authentication-Troubleshooting/) | Completed |
+| 06 | [Password Resets and Help Desk](06-Password-Resets-and-Help-Desk/) | Completed |
+| 07 | [Account Lockout and Recovery](07-Account-Lockout-and-Recovery/) | Completed |
+| 08 | [Shared Folders and NTFS Permissions](08-Shared-Folders-and-NTFS-Permissions/) | Completed |
+| 09 | [Group Policy Management](09-Group-Policy-Management/) | Completed |
+| 10 | ServiceNow and Help Desk Ticketing | Pending |
+
+## Simulated Help Desk Incidents
+
+| Incident | Issue | Resolution | Status |
 |---|---|---|---|
-| Domain Controller | Windows Server 2025 | 9.79 GB | 6 |
-| GOJO | Windows 11 Pro | 8 GB | 4 |
-| NARUTO | Windows 11 Pro | 8 GB | 4 |
+| INC0000001 | Forgotten domain password | Password reset and successful authentication | Resolved |
+| INC0000002 | Locked domain account | Account unlocked and login restored | Resolved |
+| INC0000003 | Departmental shared folder access | SMB and NTFS permissions corrected | Resolved |
 
-## Project Portfolio
+These incidents were simulated and documented as part of hands-on IT help desk training.
 
-Click any completed project below to view its technical documentation, implementation procedures, troubleshooting steps, verification results, and lessons learned.
+## Technical Skills Demonstrated
 
-| Project | Status |
-|---|---|
-| [Lab 01 - VirtualBox and Network Configuration](01-Lab-Environment/README.md) | Core tasks completed |
-| [Lab 02 - Active Directory and DNS](02-Active-Directory-and-DNS/README.md) | Core tasks completed |
-| [Lab 03 - Windows 11 Domain Joining](03-Windows-Domain-Joining/README.md) | GOJO verified |
-| [Lab 04 - Employee Accounts and Security Groups](04-Employee-Accounts-and-Security-Groups/README.md) | Completed |
-| [Lab 05 - Domain Authentication Troubleshooting](05-Domain-Authentication-Troubleshooting/README.md) | Completed |
-| [Lab 06 - Password Resets and Help Desk Tickets](06-Password-Resets-and-Help-Desk/README.md) | Completed |
-| Lab 07 - Account Lockout and Recovery | In Progress |
-| Lab 08 - Shared Folder Permissions | Planned |
-| Lab 09 - Group Policy Management | Planned |
-| Lab 10 - ServiceNow Ticket Management | Awaiting Instance Availability |
+### Active Directory and Windows Administration
 
-## Technical Skills
-
-### Active Directory Administration
-
-- Domain controller verification
+- Domain controller administration
+- Domain-joined workstation configuration
 - Organizational unit management
-- User account administration
+- Employee account creation
 - Security group management
-- Domain authentication
-- Administrative password resets
-- Security access token verification
+- Password resets
+- Account lockout and recovery
+- Group Policy configuration
 
-### Networking
+### Networking and Troubleshooting
 
-- IPv4 addressing
-- Subnetting fundamentals
+- TCP/IP configuration
+- Static IP addressing
 - DNS configuration and verification
-- DNS SRV records
-- Network connectivity troubleshooting
-- Internal virtual network configuration
+- Network connectivity testing
+- Domain authentication troubleshooting
+- SMB connectivity testing
+- Network profile troubleshooting
 
-### Windows Administration
+### Security and Access Management
 
-- Windows Server 2025
-- Windows 11 Pro
-- Domain membership verification
-- Local and domain account management
-- Windows command-line diagnostics
+- Group-based access control
+- SMB share permissions
+- NTFS permissions
+- Permission inheritance
+- Principle of least privilege
+- Authorized and unauthorized access testing
+- Centralized Windows Firewall configuration
 
-### Virtualization
+### IT Help Desk and Technical Documentation
 
-- VirtualBox configuration
-- Virtual machine resource allocation
-- CPU and memory management
-- Performance troubleshooting
-- Host resource monitoring
-
-### IT Help Desk Operations
-
-- Employee onboarding
-- Account recovery
-- Simulated incident management
+- Incident identification
 - Systematic troubleshooting
 - Root cause investigation
+- User account recovery
 - Resolution verification
-- Technical documentation
-
-## Command-Line Experience
-
-| Command | Purpose |
-|---|---|
-| ipconfig /all | Display network configuration |
-| ping | Test network connectivity |
-| nslookup | Verify DNS resolution |
-| hostname | Identify the current computer |
-| whoami | Identify the authenticated user |
-| whoami /groups | Inspect security token group memberships |
-| net user /domain | Retrieve domain account information |
-| netdom query dc | Identify domain controllers |
-| systeminfo | Retrieve system and domain information |
+- Simulated help desk ticket documentation
+- Technical project documentation
 
 ## Troubleshooting Experience
 
-### Virtual Machine Performance
+Throughout this project, I investigated and resolved several technical issues, including:
 
-Investigated slow virtual machine performance and frequent freezing. Adjusted CPU and memory allocations and observed improved responsiveness while operating all three virtual machines simultaneously.
+- Virtual machine performance limitations
+- Workstation connectivity failures
+- Domain authentication and security group membership issues
+- Forgotten passwords and locked user accounts
+- Missing SMB network shares
+- Incorrect file sharing permissions
+- Windows Firewall and network profile issues
 
-### Active Directory Security Group Membership
+Each lab documents the diagnostic process, corrective actions, verification results, and lessons learned.
 
-Investigated missing security group membership by comparing Active Directory account information with the user's current security access token.
+## Certification and Professional Development
 
-Corrected group membership and verified successful authentication with the expected security group.
+- CompTIA A+ — In Progress
+- Information Technology — College of DuPage
+- Active Directory and Windows Server home lab training
+- Networking and cybersecurity fundamentals
 
-### Employee Password Recovery
+## Project Status
 
-Performed an administrative password reset, required a password change at the next logon, and verified successful employee authentication.
+Nine of ten planned practical labs have been completed.
 
-Documented the resolution using a simulated help desk incident.
+ServiceNow training remains pending until access to a developer instance becomes available.
 
-## Professional Development
-
-| Category | Details |
-|---|---|
-| Education | College of DuPage - IT Student |
-| Current Employment | HVAC Technician at Green Air Care |
-| Certification | CompTIA A+ - In Progress |
-| Career Transition | Information Technology |
-| Career Interests | IT Support, System Administration, and Cybersecurity |
-
-## Future Learning Objectives
-
-- Active Directory account lockout recovery
-- NTFS and shared folder permissions
-- Group Policy administration
-- ServiceNow incident management
-- PowerShell administration
-- Windows event log analysis
-- Cybersecurity fundamentals
-
-## Outstanding Lab Investigations
-
-- Determine the cause of the initial DNS lookup timeout warning.
-- Complete secondary workstation network and authentication verification.
-- Continue monitoring virtual machine performance.
-
-## Contact
-
-Connect with me on LinkedIn using the link on my GitHub profile.
+This portfolio will continue to expand as I develop additional IT support, networking, system administration, and cybersecurity skills.
 
 ## Disclaimer
 
-All projects are performed in an isolated personal home lab using fictional employee accounts and simulated business scenarios.
+All projects were performed in an isolated virtual home lab for educational and professional development purposes.
 
-This portfolio represents hands-on technical learning and professional development, not production enterprise administration.
+Employee accounts and help desk incidents are simulated. No production systems or actual employee information were involved.
 
-The portfolio will continue to be updated as additional projects are completed.
+The technical skills demonstrated reflect hands-on lab experience rather than production IT employment.
